@@ -1,21 +1,20 @@
 <?php 
 include 'books.php';
 
-$books = new Books();
-// $books = [
-//     1 => [
-//         'title' => 'The Great Gatsby',
-//         'author' => 'F. Scott Fitzgerald'
-//     ],
-//     2 => [
-//         'title' => '1984',
-//         'author' => 'George Orwell'
-//     ],
-//     3 => [
-//         'title' => 'Pride and Prejudice',
-//         'author' => 'Jane Austen'
-//     ]
-// ];
+$books = [
+    1 => new Books(
+'The Great Gatsby',
+'F. Scott Fitzgerald'
+    ),
+    2 => new Books(
+'1984',
+'George Orwell'
+    ),
+    3 => new Books(
+'Pride and Prejudice',
+'Jane Austen'
+    )
+];
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
@@ -28,14 +27,22 @@ function deleteBook(&$books) {
     unset($books[$id]);
 }
 
-function displayBook($id, $book) {
-    echo "ID: {$id} // Title: ". $book->get_title() . " // Author: " . $book->get_author(). "\n\n";
-}
+// function displayBook($id, $book) {
+//     echo "ID: {$id} // Title: ". $book->get_title() . " // Author: " . $book->get_author(). "\n\n";
+// }
 
 function viewBooks($books){
+    //$books = $books->getBooks();
     foreach ($books as $id => $book) {
-        displayBook($id, $book);
+        //displayBook($id, $book); 
+        $book->display($id);
     }
+}
+
+function setStatus($books){
+    $id = readline("enter book ID: \n");
+    $books[$id]->settStatus($books);
+
 }
 
 
@@ -64,6 +71,9 @@ do {
             break;
         case 4:
             deleteBook($books);
+            break;
+        case 7:
+            setStatus($books);
             break;
         case 5:
             echo "Goodbye!\n";
