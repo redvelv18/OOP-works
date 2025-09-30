@@ -64,6 +64,8 @@ do {
             break;
         case 3:
             addBook($bookCollection);
+            //-------  in the function we call we reference the class itself as the parameter
+            //-------  since it's all saved in there!
             break;
         case 4:
             deleteBook($bookCollection);
