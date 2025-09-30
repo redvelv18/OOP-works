@@ -5,8 +5,6 @@ class Books {
     public $author;
     public $status;
 
-
-
     //-------  the construct is present per requirement.
     function __construct($title,$author,$status='available') {
         $this->title = $title;
@@ -19,10 +17,6 @@ class Books {
     function get_author() {
       return $this->author;
     }
-
-    // function displayBook($id, $book) {
-    //     echo "ID: {$id} // Title: ". $book->get_title() . " // Author: " . $book->get_author(). "\n\n";
-    // }
 
     function display($id){
         echo "ID: {$id} // Title: { $this->title } // Author:  { $this->author } // Status:  { $this->status } \n\n";

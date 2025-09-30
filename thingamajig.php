@@ -27,14 +27,8 @@ function deleteBook(&$books) {
     unset($books[$id]);
 }
 
-// function displayBook($id, $book) {
-//     echo "ID: {$id} // Title: ". $book->get_title() . " // Author: " . $book->get_author(). "\n\n";
-// }
-
 function viewBooks($books){
-    //$books = $books->getBooks();
     foreach ($books as $id => $book) {
-        //displayBook($id, $book); 
         $book->display($id);
     }
 }
@@ -54,6 +48,7 @@ do {
     echo "2 - show a book\n";
     echo "3 - add a book\n";
     echo "4 - delete a book\n";
+    echo "7 - set status\n";
     echo "5 - quit\n\n";
     $choice = readline();
 
