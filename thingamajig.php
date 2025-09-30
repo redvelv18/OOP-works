@@ -1,20 +1,21 @@
 <?php 
 include 'books.php';
 
-$books = [
-    1 => [
-        'title' => 'The Great Gatsby',
-        'author' => 'F. Scott Fitzgerald'
-    ],
-    2 => [
-        'title' => '1984',
-        'author' => 'George Orwell'
-    ],
-    3 => [
-        'title' => 'Pride and Prejudice',
-        'author' => 'Jane Austen'
-    ]
-];
+$books = new Books();
+// $books = [
+//     1 => [
+//         'title' => 'The Great Gatsby',
+//         'author' => 'F. Scott Fitzgerald'
+//     ],
+//     2 => [
+//         'title' => '1984',
+//         'author' => 'George Orwell'
+//     ],
+//     3 => [
+//         'title' => 'Pride and Prejudice',
+//         'author' => 'Jane Austen'
+//     ]
+// ];
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
@@ -28,7 +29,7 @@ function deleteBook(&$books) {
 }
 
 function displayBook($id, $book) {
-    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "\n\n";
+    echo "ID: {$id} // Title: ". $book->get_title() . " // Author: " . $book->get_author(). "\n\n";
 }
 
 function viewBooks($books){
